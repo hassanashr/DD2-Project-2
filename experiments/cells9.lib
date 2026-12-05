@@ -1,0 +1,298 @@
+library(cells9) {
+  delay_model : table_lookup;
+  time_unit : "1ns";
+  voltage_unit : "1V";
+  current_unit : "1mA";
+  pulling_resistance_unit : "1kohm";
+  leakage_power_unit : "1nW";
+  capacitive_load_unit(1, pf);
+
+  slew_derate_from_library : 1.0;
+  slew_lower_threshold_pct_rise : 20.0;
+  slew_upper_threshold_pct_rise : 80.0;
+  slew_lower_threshold_pct_fall : 20.0;
+  slew_upper_threshold_pct_fall : 80.0;
+  input_threshold_pct_rise : 50.0;
+  input_threshold_pct_fall : 50.0;
+  output_threshold_pct_rise : 50.0;
+  output_threshold_pct_fall : 50.0;
+  nom_process : 1.0;
+  nom_temperature : 25.0;
+  nom_voltage : 1.0;
+
+  lu_table_template(delay_tmpl) {
+    variable_1 : input_net_transition;
+    variable_2 : total_output_net_capacitance;
+    index_1 ("0.0, 1.0");
+    index_2 ("0.0, 1.0");
+  }
+
+  cell(BUF) {
+    area : 0.0;
+    pin(A) { direction : input; capacitance : 1.0; }
+    pin(Y) {
+      direction : output;
+      function : "A";
+      timing() {
+        related_pin : "A";
+        timing_sense : positive_unate;
+        cell_rise(delay_tmpl) { values("0.0, 0.0", "0.0, 0.0"); }
+        cell_fall(delay_tmpl) { values("0.0, 0.0", "0.0, 0.0"); }
+        rise_transition(delay_tmpl) { values("0.0, 0.0", "0.0, 0.0"); }
+        fall_transition(delay_tmpl) { values("0.0, 0.0", "0.0, 0.0"); }
+      }
+    }
+  }
+
+  cell(INV) {
+    area : 2.0;
+    pin(A) { direction : input; capacitance : 1.0; }
+    pin(Y) {
+      direction : output;
+      function : "(!A)";
+      timing() {
+        related_pin : "A";
+        timing_sense : negative_unate;
+        cell_rise(delay_tmpl) { values("1.0, 1.0", "1.0, 1.0"); }
+        cell_fall(delay_tmpl) { values("1.0, 1.0", "1.0, 1.0"); }
+        rise_transition(delay_tmpl) { values("0.0, 0.0", "0.0, 0.0"); }
+        fall_transition(delay_tmpl) { values("0.0, 0.0", "0.0, 0.0"); }
+      }
+    }
+  }
+
+  cell(NAND2) {
+    area : 3.0;
+    pin(A) { direction : input; capacitance : 1.0; }
+    pin(B) { direction : input; capacitance : 1.0; }
+    pin(Y) {
+      direction : output;
+      function : "(!(A * B))";
+      timing() {
+        related_pin : "A";
+        timing_sense : negative_unate;
+        cell_rise(delay_tmpl) { values("1.0, 1.0", "1.0, 1.0"); }
+        cell_fall(delay_tmpl) { values("1.0, 1.0", "1.0, 1.0"); }
+        rise_transition(delay_tmpl) { values("0.0, 0.0", "0.0, 0.0"); }
+        fall_transition(delay_tmpl) { values("0.0, 0.0", "0.0, 0.0"); }
+      }
+      timing() {
+        related_pin : "B";
+        timing_sense : negative_unate;
+        cell_rise(delay_tmpl) { values("1.0, 1.0", "1.0, 1.0"); }
+        cell_fall(delay_tmpl) { values("1.0, 1.0", "1.0, 1.0"); }
+        rise_transition(delay_tmpl) { values("0.0, 0.0", "0.0, 0.0"); }
+        fall_transition(delay_tmpl) { values("0.0, 0.0", "0.0, 0.0"); }
+      }
+    }
+  }
+
+  cell(AND2) {
+    area : 4.0;
+    pin(A) { direction : input; capacitance : 1.0; }
+    pin(B) { direction : input; capacitance : 1.0; }
+    pin(Y) {
+      direction : output;
+      function : "(A * B)";
+      timing() {
+        related_pin : "A";
+        timing_sense : positive_unate;
+        cell_rise(delay_tmpl) { values("2.0, 2.0", "2.0, 2.0"); }
+        cell_fall(delay_tmpl) { values("2.0, 2.0", "2.0, 2.0"); }
+        rise_transition(delay_tmpl) { values("0.0, 0.0", "0.0, 0.0"); }
+        fall_transition(delay_tmpl) { values("0.0, 0.0", "0.0, 0.0"); }
+      }
+      timing() {
+        related_pin : "B";
+        timing_sense : positive_unate;
+        cell_rise(delay_tmpl) { values("2.0, 2.0", "2.0, 2.0"); }
+        cell_fall(delay_tmpl) { values("2.0, 2.0", "2.0, 2.0"); }
+        rise_transition(delay_tmpl) { values("0.0, 0.0", "0.0, 0.0"); }
+        fall_transition(delay_tmpl) { values("0.0, 0.0", "0.0, 0.0"); }
+      }
+    }
+  }
+
+  cell(NOR2) {
+    area : 3.0;
+    pin(A) { direction : input; capacitance : 1.0; }
+    pin(B) { direction : input; capacitance : 1.0; }
+    pin(Y) {
+      direction : output;
+      function : "(!(A + B))";
+      timing() {
+        related_pin : "A";
+        timing_sense : negative_unate;
+        cell_rise(delay_tmpl) { values("2.0, 2.0", "2.0, 2.0"); }
+        cell_fall(delay_tmpl) { values("2.0, 2.0", "2.0, 2.0"); }
+        rise_transition(delay_tmpl) { values("0.0, 0.0", "0.0, 0.0"); }
+        fall_transition(delay_tmpl) { values("0.0, 0.0", "0.0, 0.0"); }
+      }
+      timing() {
+        related_pin : "B";
+        timing_sense : negative_unate;
+        cell_rise(delay_tmpl) { values("2.0, 2.0", "2.0, 2.0"); }
+        cell_fall(delay_tmpl) { values("2.0, 2.0", "2.0, 2.0"); }
+        rise_transition(delay_tmpl) { values("0.0, 0.0", "0.0, 0.0"); }
+        fall_transition(delay_tmpl) { values("0.0, 0.0", "0.0, 0.0"); }
+      }
+    }
+  }
+
+  cell(NAND3) {
+    area : 4.0;
+    pin(A) { direction : input; capacitance : 1.0; }
+    pin(B) { direction : input; capacitance : 1.0; }
+    pin(C) { direction : input; capacitance : 1.0; }
+    pin(Y) {
+      direction : output;
+      function : "(!(A * B * C))";
+      timing() {
+        related_pin : "A";
+        timing_sense : negative_unate;
+        cell_rise(delay_tmpl) { values("2.0, 2.0", "2.0, 2.0"); }
+        cell_fall(delay_tmpl) { values("2.0, 2.0", "2.0, 2.0"); }
+        rise_transition(delay_tmpl) { values("0.0, 0.0", "0.0, 0.0"); }
+        fall_transition(delay_tmpl) { values("0.0, 0.0", "0.0, 0.0"); }
+      }
+      timing() {
+        related_pin : "B";
+        timing_sense : negative_unate;
+        cell_rise(delay_tmpl) { values("2.0, 2.0", "2.0, 2.0"); }
+        cell_fall(delay_tmpl) { values("2.0, 2.0", "2.0, 2.0"); }
+        rise_transition(delay_tmpl) { values("0.0, 0.0", "0.0, 0.0"); }
+        fall_transition(delay_tmpl) { values("0.0, 0.0", "0.0, 0.0"); }
+      }
+      timing() {
+        related_pin : "C";
+        timing_sense : negative_unate;
+        cell_rise(delay_tmpl) { values("2.0, 2.0", "2.0, 2.0"); }
+        cell_fall(delay_tmpl) { values("2.0, 2.0", "2.0, 2.0"); }
+        rise_transition(delay_tmpl) { values("0.0, 0.0", "0.0, 0.0"); }
+        fall_transition(delay_tmpl) { values("0.0, 0.0", "0.0, 0.0"); }
+      }
+    }
+  }
+
+  cell(AOI21) {
+    area : 4.0;
+    pin(A) { direction : input; capacitance : 1.0; }
+    pin(B) { direction : input; capacitance : 1.0; }
+    pin(C) { direction : input; capacitance : 1.0; }
+    pin(Y) {
+      direction : output;
+      function : "(!(A + (B * C)))";
+      timing() {
+        related_pin : "A";
+        timing_sense : negative_unate;
+        cell_rise(delay_tmpl) { values("2.0, 2.0", "2.0, 2.0"); }
+        cell_fall(delay_tmpl) { values("2.0, 2.0", "2.0, 2.0"); }
+        rise_transition(delay_tmpl) { values("0.0, 0.0", "0.0, 0.0"); }
+        fall_transition(delay_tmpl) { values("0.0, 0.0", "0.0, 0.0"); }
+      }
+      timing() {
+        related_pin : "B";
+        timing_sense : negative_unate;
+        cell_rise(delay_tmpl) { values("2.0, 2.0", "2.0, 2.0"); }
+        cell_fall(delay_tmpl) { values("2.0, 2.0", "2.0, 2.0"); }
+        rise_transition(delay_tmpl) { values("0.0, 0.0", "0.0, 0.0"); }
+        fall_transition(delay_tmpl) { values("0.0, 0.0", "0.0, 0.0"); }
+      }
+      timing() {
+        related_pin : "C";
+        timing_sense : negative_unate;
+        cell_rise(delay_tmpl) { values("2.0, 2.0", "2.0, 2.0"); }
+        cell_fall(delay_tmpl) { values("2.0, 2.0", "2.0, 2.0"); }
+        rise_transition(delay_tmpl) { values("0.0, 0.0", "0.0, 0.0"); }
+        fall_transition(delay_tmpl) { values("0.0, 0.0", "0.0, 0.0"); }
+      }
+    }
+  }
+
+  cell(OAI21) {
+    area : 4.0;
+    pin(A) { direction : input; capacitance : 1.0; }
+    pin(B) { direction : input; capacitance : 1.0; }
+    pin(C) { direction : input; capacitance : 1.0; }
+    pin(Y) {
+      direction : output;
+      function : "(!((A + B) * C))";
+      timing() {
+        related_pin : "A";
+        timing_sense : negative_unate;
+        cell_rise(delay_tmpl) { values("2.0, 2.0", "2.0, 2.0"); }
+        cell_fall(delay_tmpl) { values("2.0, 2.0", "2.0, 2.0"); }
+        rise_transition(delay_tmpl) { values("0.0, 0.0", "0.0, 0.0"); }
+        fall_transition(delay_tmpl) { values("0.0, 0.0", "0.0, 0.0"); }
+      }
+      timing() {
+        related_pin : "B";
+        timing_sense : negative_unate;
+        cell_rise(delay_tmpl) { values("2.0, 2.0", "2.0, 2.0"); }
+        cell_fall(delay_tmpl) { values("2.0, 2.0", "2.0, 2.0"); }
+        rise_transition(delay_tmpl) { values("0.0, 0.0", "0.0, 0.0"); }
+        fall_transition(delay_tmpl) { values("0.0, 0.0", "0.0, 0.0"); }
+      }
+      timing() {
+        related_pin : "C";
+        timing_sense : negative_unate;
+        cell_rise(delay_tmpl) { values("2.0, 2.0", "2.0, 2.0"); }
+        cell_fall(delay_tmpl) { values("2.0, 2.0", "2.0, 2.0"); }
+        rise_transition(delay_tmpl) { values("0.0, 0.0", "0.0, 0.0"); }
+        fall_transition(delay_tmpl) { values("0.0, 0.0", "0.0, 0.0"); }
+      }
+    }
+  }
+
+  cell(XNOR2) {
+    area : 8.0;
+    pin(A) { direction : input; capacitance : 1.0; }
+    pin(B) { direction : input; capacitance : 1.0; }
+    pin(Y) {
+      direction : output;
+      function : "(!(A ^ B))";
+      timing() {
+        related_pin : "A";
+        timing_sense : non_unate;
+        cell_rise(delay_tmpl) { values("3.0, 3.0", "3.0, 3.0"); }
+        cell_fall(delay_tmpl) { values("3.0, 3.0", "3.0, 3.0"); }
+        rise_transition(delay_tmpl) { values("0.0, 0.0", "0.0, 0.0"); }
+        fall_transition(delay_tmpl) { values("0.0, 0.0", "0.0, 0.0"); }
+      }
+      timing() {
+        related_pin : "B";
+        timing_sense : non_unate;
+        cell_rise(delay_tmpl) { values("3.0, 3.0", "3.0, 3.0"); }
+        cell_fall(delay_tmpl) { values("3.0, 3.0", "3.0, 3.0"); }
+        rise_transition(delay_tmpl) { values("0.0, 0.0", "0.0, 0.0"); }
+        fall_transition(delay_tmpl) { values("0.0, 0.0", "0.0, 0.0"); }
+      }
+    }
+  }
+
+  cell(XOR2) {
+    area : 8.0;
+    pin(A) { direction : input; capacitance : 1.0; }
+    pin(B) { direction : input; capacitance : 1.0; }
+    pin(Y) {
+      direction : output;
+      function : "(A ^ B)";
+      timing() {
+        related_pin : "A";
+        timing_sense : non_unate;
+        cell_rise(delay_tmpl) { values("3.0, 3.0", "3.0, 3.0"); }
+        cell_fall(delay_tmpl) { values("3.0, 3.0", "3.0, 3.0"); }
+        rise_transition(delay_tmpl) { values("0.0, 0.0", "0.0, 0.0"); }
+        fall_transition(delay_tmpl) { values("0.0, 0.0", "0.0, 0.0"); }
+      }
+      timing() {
+        related_pin : "B";
+        timing_sense : non_unate;
+        cell_rise(delay_tmpl) { values("3.0, 3.0", "3.0, 3.0"); }
+        cell_fall(delay_tmpl) { values("3.0, 3.0", "3.0, 3.0"); }
+        rise_transition(delay_tmpl) { values("0.0, 0.0", "0.0, 0.0"); }
+        fall_transition(delay_tmpl) { values("0.0, 0.0", "0.0, 0.0"); }
+      }
+    }
+  }
+}
