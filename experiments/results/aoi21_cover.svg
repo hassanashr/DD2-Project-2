@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 438" width="640" height="438" font-family="Helvetica, Arial, sans-serif">
+  <title>Tree Cover — Area: 4</title>
+  <rect width="640" height="438" fill="#fcfcfb"/>
+  <text x="28" y="34" font-size="18" font-weight="bold" fill="#111111">Tree Cover — Area: 4</text>
+  <text x="28" y="54" font-size="12" fill="#555555">Thick colored edges stay inside one pattern; thin edges connect patterns; dashed lines are primary inputs.</text>
+  <line x1="70.0" y1="171.0" x2="70.0" y2="247.0" stroke="#8a8984" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <line x1="142.0" y1="95.0" x2="70.0" y2="171.0" stroke="#9d8df1" stroke-width="6" stroke-linecap="round"/>
+  <line x1="214.0" y1="247.0" x2="166.0" y2="323.0" stroke="#8a8984" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <line x1="214.0" y1="247.0" x2="262.0" y2="323.0" stroke="#8a8984" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <line x1="214.0" y1="171.0" x2="214.0" y2="247.0" stroke="#9d8df1" stroke-width="6" stroke-linecap="round"/>
+  <line x1="142.0" y1="95.0" x2="214.0" y2="171.0" stroke="#9d8df1" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="70.0" cy="247.0" r="5" fill="#777777"/>
+  <text x="70.0" y="267.0" font-size="12" fill="#333333" text-anchor="middle">a</text>
+  <circle cx="70.0" cy="171.0" r="20" fill="#9d8df1" stroke="#111111" stroke-width="1.2"/>
+  <text x="70.0" y="169.0" font-size="10" font-weight="bold" fill="#111111" text-anchor="middle">t3</text>
+  <text x="70.0" y="182.0" font-size="9" fill="#111111" text-anchor="middle">INV</text>
+  <circle cx="166.0" cy="323.0" r="5" fill="#777777"/>
+  <text x="166.0" y="343.0" font-size="12" fill="#333333" text-anchor="middle">b</text>
+  <circle cx="262.0" cy="323.0" r="5" fill="#777777"/>
+  <text x="262.0" y="343.0" font-size="12" fill="#333333" text-anchor="middle">c</text>
+  <circle cx="214.0" cy="247.0" r="20" fill="#9d8df1" stroke="#111111" stroke-width="1.2"/>
+  <text x="214.0" y="245.0" font-size="10" font-weight="bold" fill="#111111" text-anchor="middle">t1</text>
+  <text x="214.0" y="258.0" font-size="9" fill="#111111" text-anchor="middle">AND2</text>
+  <circle cx="214.0" cy="171.0" r="20" fill="#9d8df1" stroke="#111111" stroke-width="1.2"/>
+  <text x="214.0" y="169.0" font-size="10" font-weight="bold" fill="#111111" text-anchor="middle">t2</text>
+  <text x="214.0" y="182.0" font-size="9" fill="#111111" text-anchor="middle">INV</text>
+  <circle cx="142.0" cy="95.0" r="20" fill="#9d8df1" stroke="#111111" stroke-width="2.2"/>
+  <text x="142.0" y="93.0" font-size="10" font-weight="bold" fill="#111111" text-anchor="middle">t4</text>
+  <text x="142.0" y="106.0" font-size="9" fill="#111111" text-anchor="middle">AND2</text>
+  <text x="167.0" y="87.0" font-size="11" font-weight="bold" fill="#111111">AOI21</text>
+  <line x1="24" y1="368" x2="616" y2="368" stroke="#dddddd" stroke-width="1"/>
+  <text x="28" y="400" font-size="12" font-weight="bold" fill="#222222">Legend:</text>
+  <rect x="92" y="386" width="16" height="16" rx="3" fill="#9d8df1" stroke="#111111" stroke-width="1"/>
+  <text x="114" y="399" font-size="12" fill="#222222">AOI21</text>
+</svg>

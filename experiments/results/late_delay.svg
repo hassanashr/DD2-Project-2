@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 666" width="640" height="666" font-family="Helvetica, Arial, sans-serif">
+  <title>Tree Cover — Area: 14, Delay: 8</title>
+  <rect width="640" height="666" fill="#fcfcfb"/>
+  <text x="28" y="34" font-size="18" font-weight="bold" fill="#111111">Tree Cover — Area: 14, Delay: 8</text>
+  <text x="28" y="54" font-size="12" fill="#555555">Thick colored edges stay inside one pattern; thin edges connect patterns; dashed lines are primary inputs.</text>
+  <line x1="70.0" y1="171.0" x2="70.0" y2="247.0" stroke="#8a8984" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <line x1="190.0" y1="95.0" x2="70.0" y2="171.0" stroke="#9d8df1" stroke-width="6" stroke-linecap="round"/>
+  <line x1="214.0" y1="399.0" x2="166.0" y2="475.0" stroke="#8a8984" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <line x1="262.0" y1="475.0" x2="262.0" y2="551.0" stroke="#8a8984" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <line x1="214.0" y1="399.0" x2="262.0" y2="475.0" stroke="#444444" stroke-width="1.8"/>
+  <line x1="214.0" y1="323.0" x2="214.0" y2="399.0" stroke="#52b788" stroke-width="6" stroke-linecap="round"/>
+  <line x1="310.0" y1="247.0" x2="214.0" y2="323.0" stroke="#444444" stroke-width="1.8"/>
+  <line x1="358.0" y1="475.0" x2="358.0" y2="551.0" stroke="#8a8984" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <line x1="406.0" y1="399.0" x2="358.0" y2="475.0" stroke="#444444" stroke-width="1.8"/>
+  <line x1="406.0" y1="399.0" x2="454.0" y2="475.0" stroke="#8a8984" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <line x1="406.0" y1="323.0" x2="406.0" y2="399.0" stroke="#52b788" stroke-width="6" stroke-linecap="round"/>
+  <line x1="310.0" y1="247.0" x2="406.0" y2="323.0" stroke="#444444" stroke-width="1.8"/>
+  <line x1="310.0" y1="171.0" x2="310.0" y2="247.0" stroke="#9d8df1" stroke-width="6" stroke-linecap="round"/>
+  <line x1="190.0" y1="95.0" x2="310.0" y2="171.0" stroke="#9d8df1" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="70.0" cy="247.0" r="5" fill="#777777"/>
+  <text x="70.0" y="267.0" font-size="12" fill="#333333" text-anchor="middle">e (4)</text>
+  <circle cx="70.0" cy="171.0" r="20" fill="#9d8df1" stroke="#111111" stroke-width="1.2"/>
+  <text x="70.0" y="169.0" font-size="10" font-weight="bold" fill="#111111" text-anchor="middle">n08</text>
+  <text x="70.0" y="182.0" font-size="9" fill="#111111" text-anchor="middle">INV</text>
+  <circle cx="166.0" cy="475.0" r="5" fill="#777777"/>
+  <text x="166.0" y="495.0" font-size="12" fill="#333333" text-anchor="middle">c (4)</text>
+  <circle cx="262.0" cy="551.0" r="5" fill="#777777"/>
+  <text x="262.0" y="571.0" font-size="12" fill="#333333" text-anchor="middle">f (2)</text>
+  <circle cx="262.0" cy="475.0" r="20" fill="#f4976c" stroke="#111111" stroke-width="2.2"/>
+  <text x="262.0" y="473.0" font-size="10" font-weight="bold" fill="#111111" text-anchor="middle">n01</text>
+  <text x="262.0" y="486.0" font-size="9" fill="#111111" text-anchor="middle">INV</text>
+  <text x="287.0" y="467.0" font-size="11" font-weight="bold" fill="#111111">INV</text>
+  <circle cx="214.0" cy="399.0" r="20" fill="#52b788" stroke="#111111" stroke-width="1.2"/>
+  <text x="214.0" y="397.0" font-size="10" font-weight="bold" fill="#111111" text-anchor="middle">n02</text>
+  <text x="214.0" y="410.0" font-size="9" fill="#111111" text-anchor="middle">AND2</text>
+  <circle cx="214.0" cy="323.0" r="20" fill="#52b788" stroke="#111111" stroke-width="2.2"/>
+  <text x="214.0" y="321.0" font-size="10" font-weight="bold" fill="#111111" text-anchor="middle">n03</text>
+  <text x="214.0" y="334.0" font-size="9" fill="#111111" text-anchor="middle">INV</text>
+  <text x="239.0" y="315.0" font-size="11" font-weight="bold" fill="#111111">NAND2</text>
+  <circle cx="358.0" cy="551.0" r="5" fill="#777777"/>
+  <text x="358.0" y="571.0" font-size="12" fill="#333333" text-anchor="middle">c (4)</text>
+  <circle cx="358.0" cy="475.0" r="20" fill="#f4976c" stroke="#111111" stroke-width="2.2"/>
+  <text x="358.0" y="473.0" font-size="10" font-weight="bold" fill="#111111" text-anchor="middle">n04</text>
+  <text x="358.0" y="486.0" font-size="9" fill="#111111" text-anchor="middle">INV</text>
+  <text x="383.0" y="467.0" font-size="11" font-weight="bold" fill="#111111">INV</text>
+  <circle cx="454.0" cy="475.0" r="5" fill="#777777"/>
+  <text x="454.0" y="495.0" font-size="12" fill="#333333" text-anchor="middle">f (2)</text>
+  <circle cx="406.0" cy="399.0" r="20" fill="#52b788" stroke="#111111" stroke-width="1.2"/>
+  <text x="406.0" y="397.0" font-size="10" font-weight="bold" fill="#111111" text-anchor="middle">n05</text>
+  <text x="406.0" y="410.0" font-size="9" fill="#111111" text-anchor="middle">AND2</text>
+  <circle cx="406.0" cy="323.0" r="20" fill="#52b788" stroke="#111111" stroke-width="2.2"/>
+  <text x="406.0" y="321.0" font-size="10" font-weight="bold" fill="#111111" text-anchor="middle">n06</text>
+  <text x="406.0" y="334.0" font-size="9" fill="#111111" text-anchor="middle">INV</text>
+  <text x="431.0" y="315.0" font-size="11" font-weight="bold" fill="#111111">NAND2</text>
+  <circle cx="310.0" cy="247.0" r="20" fill="#9d8df1" stroke="#111111" stroke-width="1.2"/>
+  <text x="310.0" y="245.0" font-size="10" font-weight="bold" fill="#111111" text-anchor="middle">n07</text>
+  <text x="310.0" y="258.0" font-size="9" fill="#111111" text-anchor="middle">AND2</text>
+  <circle cx="310.0" cy="171.0" r="20" fill="#9d8df1" stroke="#111111" stroke-width="1.2"/>
+  <text x="310.0" y="169.0" font-size="10" font-weight="bold" fill="#111111" text-anchor="middle">n09</text>
+  <text x="310.0" y="182.0" font-size="9" fill="#111111" text-anchor="middle">INV</text>
+  <circle cx="190.0" cy="95.0" r="20" fill="#9d8df1" stroke="#111111" stroke-width="2.2"/>
+  <text x="190.0" y="93.0" font-size="10" font-weight="bold" fill="#111111" text-anchor="middle">n10</text>
+  <text x="190.0" y="106.0" font-size="9" fill="#111111" text-anchor="middle">AND2</text>
+  <text x="215.0" y="87.0" font-size="11" font-weight="bold" fill="#111111">AOI21</text>
+  <line x1="24" y1="596" x2="616" y2="596" stroke="#dddddd" stroke-width="1"/>
+  <text x="28" y="628" font-size="12" font-weight="bold" fill="#222222">Legend:</text>
+  <rect x="92" y="614" width="16" height="16" rx="3" fill="#9d8df1" stroke="#111111" stroke-width="1"/>
+  <text x="114" y="627" font-size="12" fill="#222222">AOI21</text>
+  <rect x="187" y="614" width="16" height="16" rx="3" fill="#f4976c" stroke="#111111" stroke-width="1"/>
+  <text x="209" y="627" font-size="12" fill="#222222">INV</text>
+  <rect x="282" y="614" width="16" height="16" rx="3" fill="#52b788" stroke="#111111" stroke-width="1"/>
+  <text x="304" y="627" font-size="12" fill="#222222">NAND2</text>
+</svg>
