@@ -136,7 +136,9 @@ def main():
     ax.scatter([del_d], [del_a], color="#e34948", s=130, zorder=5, label=f"Timing-mode cover (d={del_d}, a={del_a})")
     ax.scatter([area_d], [area_a], color="#1baf7a", s=130, zorder=5, label=f"Area-mode cover (d={area_d}, a={area_a})")
     for d, a in curve:
-        ax.annotate(f"({d}, {a})", (d, a), textcoords="offset points", xytext=(6, 7), fontsize=9)
+        # Put the label of the area-optimal (lowest) point below-right so it does not sit on its marker.
+        off = (9, -13) if (d, a) == (area_d, area_a) else (6, 7)
+        ax.annotate(f"({d}, {a})", (d, a), textcoords="offset points", xytext=off, fontsize=9)
     ax.set_title("late.txt: Minimum area for every reachable root arrival")
     ax.set_xlabel("Root arrival time (time units)")
     ax.set_ylabel("Minimum total area (area units)")
