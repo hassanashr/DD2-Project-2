@@ -36,3 +36,12 @@ python3 experiments/report_figures.py
 
 Outputs (SVG visualizations and PNG plots) are saved to `experiments/results/`.
 Requires Python 3.10+, `matplotlib` / `numpy` for plot generation, and Yosys 0.52 (`yosys` + `yosys-abc`) for `yosys_bench.py`.
+
+## Optional C++ core for the E-Graph mapper
+
+`egraph_core.cpp` implements the two hot stages of `egraph_map.py` in C++: matching the 9 library patterns against every e-class, and the area (Bellman–Ford) and delay (Pareto) extraction fixed points. Saturation and all rewrite rules stay in Python. `egraph_fast.py` loads the library with `ctypes`; `solve_egraph_area` / `solve_egraph_delay` use it automatically and fall back to pure Python if it is missing (force the fallback with `EGRAPH_NO_CPP=1`).
+
+- Windows: a prebuilt 64-bit `egraph_core_lib.dll` is included (needs only the Universal C Runtime that ships with Windows 10/11).
+- Rebuild on any platform: `python experiments/build_core.py` (tries `g++`, `clang++`, then MSVC `cl`).
+
+Both paths give identical results to the original pure-Python code (same area, delay, netlist, e-class and e-node counts on all 18 benchmarks, checked under several `PYTHONHASHSEED` values). The pure-Python path also gained an O(1) e-node counter and a bit-parallel equivalence check (same exhaustive / 1,024-random-vector test, all vectors simulated at once).

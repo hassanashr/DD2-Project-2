@@ -1,3 +1,4 @@
+import functools
 import heapq
 import os
 import random
@@ -17,6 +18,7 @@ class EGraph:
         self.classes = {}
         self.hashcons = {}
         self.worklist = []
+        self._n_enodes = 0  # running e-node count, so num_enodes() is O(1)
 
     def find(self, cid):
         while self.parent[cid] != cid:
@@ -46,6 +48,7 @@ class EGraph:
         self.parent.append(cid)
         self.classes[cid] = {canon}
         self.hashcons[canon] = cid
+        self._n_enodes += 1
         return cid
 
     def union(self, a, b):
@@ -56,8 +59,10 @@ class EGraph:
         if len(self.classes[ra]) < len(self.classes[rb]):
             ra, rb = rb, ra
         self.parent[rb] = ra
+        before = len(self.classes[ra]) + len(self.classes[rb])
         self.classes[ra].update(self.classes[rb])
         del self.classes[rb]
+        self._n_enodes += len(self.classes[ra]) - before
         self.worklist.append(ra)
         return ra
 
@@ -83,9 +88,11 @@ class EGraph:
             self.hashcons = new_hashcons
             for a, b in merges:
                 self.union(a, b)
+        # rebuild de-duplicates class contents, so recount once here (O(n) per rebuild)
+        self._n_enodes = sum(len(nodes) for nodes in self.classes.values())
 
     def num_enodes(self):
-        return sum(len(nodes) for nodes in self.classes.values())
+        return self._n_enodes
 
     def num_classes(self):
         return len(self.classes)
@@ -599,20 +606,76 @@ def eval_netlist(net, assign):
     raise ValueError(f"Unknown cell: {cell}")
 
 
+def _eval_tree_bits(tree, bits, mask):
+    """eval_tree on every input vector at once: bit j of each int is vector j."""
+    vals = dict(bits)
+    nodes = tree["nodes"]
+    for name in postorder(tree):
+        op, fanins = nodes[name]
+        if op == "INV":
+            vals[name] = mask ^ vals[fanins[0]]
+        else:
+            vals[name] = vals[fanins[0]] & vals[fanins[1]]
+    return vals[tree["root"]]
+
+
+def _eval_netlist_bits(net, bits, mask):
+    """eval_netlist on every input vector at once (same cell semantics)."""
+    kind = net[0]
+    if kind == "PI":
+        return bits[net[1]]
+    if kind == "CONST":
+        return mask if net[1] else 0
+    cell = net[1]
+    v = [_eval_netlist_bits(ch, bits, mask) for ch in net[2]]
+    if cell == "INV":
+        return mask ^ v[0]
+    if cell == "NAND2":
+        return mask ^ (v[0] & v[1])
+    if cell == "AND2":
+        return v[0] & v[1]
+    if cell == "NOR2":
+        return mask ^ (v[0] | v[1])
+    if cell == "NAND3":
+        return mask ^ (v[0] & v[1] & v[2])
+    if cell == "AOI21":
+        return mask ^ (v[0] | (v[1] & v[2]))
+    if cell == "OAI21":
+        return mask ^ ((v[0] | v[1]) & v[2])
+    if cell == "XNOR2":
+        return mask ^ (v[0] ^ v[1])
+    if cell == "XOR2":
+        return v[0] ^ v[1]
+    raise ValueError(f"Unknown cell: {cell}")
+
+
 def verify_equivalence(tree, net):
-    pis = sorted(tree["inputs"])
+    """Exhaustive for <= 10 inputs, else the same 1,024 random vectors (seed 999) as
+    before; all vectors are simulated at once with Python ints as bit-vectors."""
+    pis = tuple(sorted(tree["inputs"]))
+    bits, mask = _input_vectors(pis)
+    return _eval_tree_bits(tree, bits, mask) == _eval_netlist_bits(net, bits, mask)
+
+
+@functools.lru_cache(maxsize=256)
+def _input_vectors(pis):
+    """Bit-vectors of every primary input; depends only on the input names, so cached."""
     if len(pis) <= 10:
-        for mask in range(1 << len(pis)):
-            assign = {pis[i]: (mask >> i) & 1 for i in range(len(pis))}
-            if eval_tree(tree, assign) != eval_netlist(net, assign):
-                return False
-        return True
-    rng = random.Random(999)
-    for _ in range(1024):
-        assign = {p: rng.randint(0, 1) for p in pis}
-        if eval_tree(tree, assign) != eval_netlist(net, assign):
-            return False
-    return True
+        width = 1 << len(pis)
+        bits = {p: 0 for p in pis}
+        for m in range(width):
+            for i, p in enumerate(pis):
+                if (m >> i) & 1:
+                    bits[p] |= 1 << m
+    else:
+        width = 1024
+        rng = random.Random(999)
+        bits = {p: 0 for p in pis}
+        for j in range(width):
+            for p in pis:  # same draw order as the original per-vector loop
+                if rng.randint(0, 1):
+                    bits[p] |= 1 << j
+    return bits, (1 << width) - 1
 
 
 def add_phase_choices(eg):
@@ -630,7 +693,8 @@ def add_phase_choices(eg):
     eg.rebuild()
 
 
-def _prepare_egraph(tree, max_iters=4, max_enodes=800):
+def _saturated_egraph(tree, max_iters=4, max_enodes=800):
+    """Stages 1-3: build, arrival-aware balancing, bounded saturation, phase choices."""
     eg, root_cid = build_egraph_from_tree(tree)
     add_balanced_and_choices(eg, tree, tree["arrivals"])
     saturate(eg, max_iters=max_iters, max_enodes=max_enodes)
@@ -645,12 +709,42 @@ def _prepare_egraph(tree, max_iters=4, max_enodes=800):
                 pi_classes[cid] = enode[1]
             elif enode[0] == "CONST":
                 const_classes[cid] = enode[1]
+    return eg, root_cid, pi_classes, const_classes
 
+
+def _prepare_egraph(tree, max_iters=4, max_enodes=800):
+    eg, root_cid, pi_classes, const_classes = _saturated_egraph(
+        tree, max_iters=max_iters, max_enodes=max_enodes
+    )
     matches = collect_egraph_matches(eg, pi_classes)
     return eg, root_cid, pi_classes, const_classes, matches
 
 
+def _cpp_core():
+    """The compiled matching/extraction core (experiments/egraph_core.cpp), or None.
+    Set EGRAPH_NO_CPP=1 to force the pure-Python path."""
+    if os.environ.get("EGRAPH_NO_CPP"):
+        return None
+    try:
+        from experiments import egraph_fast
+    except ImportError:
+        try:
+            import egraph_fast
+        except ImportError:
+            return None
+    return egraph_fast if egraph_fast.available() else None
+
+
 def solve_egraph_area(tree, max_iters=4, max_enodes=800, verify=True):
+    core = _cpp_core()
+    if core is not None:
+        eg, root_cid, pi_classes, const_classes = _saturated_egraph(
+            tree, max_iters=max_iters, max_enodes=max_enodes
+        )
+        area, net = core.extract_area(eg, root_cid, pi_classes, const_classes)
+        if verify and not verify_equivalence(tree, net):
+            raise AssertionError("E-graph area extraction failed equivalence check!")
+        return area, net, eg.num_classes(), eg.num_enodes()
     eg, root_cid, pi_classes, const_classes, matches = _prepare_egraph(
         tree, max_iters=max_iters, max_enodes=max_enodes
     )
@@ -661,6 +755,17 @@ def solve_egraph_area(tree, max_iters=4, max_enodes=800, verify=True):
 
 
 def solve_egraph_delay(tree, max_iters=4, max_enodes=800, verify=True):
+    core = _cpp_core()
+    if core is not None:
+        eg, root_cid, pi_classes, const_classes = _saturated_egraph(
+            tree, max_iters=max_iters, max_enodes=max_enodes
+        )
+        delay, area, net = core.extract_delay(
+            eg, root_cid, pi_classes, const_classes, tree["arrivals"]
+        )
+        if verify and not verify_equivalence(tree, net):
+            raise AssertionError("E-graph delay extraction failed equivalence check!")
+        return delay, area, net, eg.num_classes(), eg.num_enodes()
     eg, root_cid, pi_classes, const_classes, matches = _prepare_egraph(
         tree, max_iters=max_iters, max_enodes=max_enodes
     )
